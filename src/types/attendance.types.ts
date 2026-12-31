@@ -1,12 +1,30 @@
 export type AttendanceStatus = 'present' | 'absent' | 'late' | 'leave'
 
+/** Personal details of a student (the registration record). */
+export interface StudentRecord {
+  _id: string
+  sname?: string
+  fname?: string
+  mname?: string
+  gender?: string
+  category?: string
+  dob?: string
+  age?: number
+  mob1?: string
+  mob2?: string
+  whatAppno?: string
+  email?: string
+  /** File name only, see photoUrl() in lib/student. */
+  Image?: string
+}
+
 export interface ClassStudent {
   _id: string // StudentEnrollment id (this is what attendance records use)
   rollNo?: number
   status?: string
   studentId?: {
     admno?: string
-    regno?: { sname?: string; Image?: string; gender?: string }
+    regno?: StudentRecord
   }
 }
 

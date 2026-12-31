@@ -1,13 +1,11 @@
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
-  BookOpen,
   CalendarDays,
   ClipboardCheck,
   FilePenLine,
   Info,
-  Megaphone,
-  Wallet,
+  UserPen,
   type LucideIcon,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
@@ -22,11 +20,9 @@ interface Action {
 
 const ACTIONS: Action[] = [
   { label: 'Attendance', icon: ClipboardCheck, to: '/attendance', tone: 'bg-brand-100 text-brand-700' },
+  { label: 'Student Update', icon: UserPen, to: '/student-update', tone: 'bg-amber-100 text-amber-700' },
+  { label: 'Timetable', icon: CalendarDays, to: '/timetable', tone: 'bg-violet-100 text-violet-700' },
   { label: 'Mark Entry', icon: FilePenLine, tone: 'bg-emerald-100 text-emerald-700' },
-  { label: 'Payroll', icon: Wallet, tone: 'bg-amber-100 text-amber-700' },
-  { label: 'Timetable', icon: CalendarDays, tone: 'bg-violet-100 text-violet-700' },
-  { label: 'Homework', icon: BookOpen, tone: 'bg-sky-100 text-sky-700' },
-  { label: 'Notices', icon: Megaphone, tone: 'bg-rose-100 text-rose-700' },
 ]
 
 export default function TeacherHomePage() {
@@ -91,7 +87,7 @@ export default function TeacherHomePage() {
       {/* Quick actions */}
       <section className="mt-7 px-5">
         <h2 className="text-base font-bold">Quick actions</h2>
-        <div className="mt-3 grid grid-cols-3 gap-3">
+        <div className="mt-3 grid grid-cols-2 gap-3">
           {ACTIONS.map(({ label, icon: Icon, to, tone }) => {
             const body = (
               <>

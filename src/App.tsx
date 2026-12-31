@@ -4,7 +4,9 @@ import { ProtectedRoute } from './routes/ProtectedRoute'
 import { AppShell } from './components/layout/AppShell'
 import LoginPage from './pages/LoginPage'
 import TeacherHomePage from './pages/TeacherHomePage'
+import TimetablePage from './pages/TimetablePage'
 import AttendancePage from './pages/AttendancePage'
+import StudentUpdatePage from './pages/StudentUpdatePage'
 import ProfilePage from './pages/ProfilePage'
 
 export default function App() {
@@ -22,6 +24,8 @@ export default function App() {
           >
             <Route path="/home" element={<TeacherHomePage />} />
             <Route path="/attendance" element={<AttendancePage />} />
+            <Route path="/timetable" element={<TimetablePage />} />
+            <Route path="/student-update/:enrollmentId?" element={<StudentUpdatePage />} />
             <Route path="/profile" element={<ProfilePage />} />
           </Route>
           <Route path="*" element={<Navigate to="/home" replace />} />
