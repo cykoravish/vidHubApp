@@ -84,7 +84,7 @@ export default function AttendancePage() {
         if (cancelled) return
         const list = (res.data ?? [])
           .filter((s) => !s.status || s.status === 'active')
-          .sort((a, b) => (a.rollNo ?? 1e9) - (b.rollNo ?? 1e9) || nameOf(a).localeCompare(nameOf(b)))
+          .sort((a, b) => (a.rollNo || 1e9) - (b.rollNo || 1e9) || nameOf(a).localeCompare(nameOf(b)))
         setStudents(list)
       })
       .catch((err) => {
@@ -140,7 +140,7 @@ export default function AttendancePage() {
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return students ?? []
-    return (students ?? []).filter((s) => nameOf(s).toLowerCase().includes(q) || String(s.rollNo ?? '').includes(q))
+    return (students ?? []).filter((s) => nameOf(s).toLowerCase().includes(q) || String(s.rollNo || '').includes(q))
   }, [students, query])
 
   const changeDate = useCallback((value: string) => {
@@ -360,7 +360,7 @@ export default function AttendancePage() {
                     <Avatar student={s} />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[13px] font-semibold leading-tight">{nameOf(s)}</p>
-                      <p className="text-[11px] leading-tight text-ink-soft">Roll {s.rollNo ?? '-'}</p>
+                      <p className="text-[11px] leading-tight text-ink-soft">Roll {s.rollNo || '-'}</p>
                     </div>
                     <div className="flex shrink-0 gap-1" role="group" aria-label={`Attendance for ${nameOf(s)}`}>
                       {STATUSES.map((st) => (

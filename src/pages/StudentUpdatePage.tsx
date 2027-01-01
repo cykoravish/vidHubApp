@@ -12,6 +12,9 @@ import type { ClassStudent, StudentRecord } from '../types/attendance.types'
 
 const nameOf = (s: ClassStudent) => s.studentId?.regno?.sname?.trim() || 'Unnamed student'
 
+const byRoll = (a: ClassStudent, b: ClassStudent) =>
+  (a.rollNo || 1e9) - (b.rollNo || 1e9) || nameOf(a).localeCompare(nameOf(b))
+
 /** Students of the teacher's own class; /student-update/:enrollmentId opens one of them for editing. */
 export default function StudentUpdatePage() {
   const { teacher } = useAuth()
@@ -36,7 +39,7 @@ export default function StudentUpdatePage() {
         setStudents(
           (res.data ?? [])
             .filter((s) => (!s.status || s.status === 'active') && s.studentId?.regno)
-            .sort((a, b) => (a.rollNo || 1e9) - (b.rollNo || 1e9) || nameOf(a).localeCompare(nameOf(b))),
+            .sort(byRoll),
         )
       })
       .catch((err) => {
@@ -47,11 +50,13 @@ export default function StudentUpdatePage() {
     }
   }, [teacherId, reloadKey])
 
-  function handleSaved(id: string, record: StudentRecord) {
-    setStudents(
-      (prev) =>
-        prev?.map((s) => (s._id === id ? { ...s, studentId: { ...s.studentId, regno: record } } : s)) ?? prev,
-    )
+  function handleSaved(id: string, { record, rollNo }: { record?: StudentRecord; rollNo?: number | null }) {
+    const update = (s: ClassStudent): ClassStudent => ({
+      ...s,
+      ...(rollNo !== undefined && { rollNo }),
+      ...(record && { studentId: { ...s.studentId, regno: record } }),
+    })
+    setStudents((prev) => prev?.map((s) => (s._id === id ? update(s) : s)).sort(byRoll) ?? prev)
   }
 
   const editing = enrollmentId ? students?.find((s) => s._id === enrollmentId) : undefined
@@ -62,7 +67,7 @@ export default function StudentUpdatePage() {
         student={editing}
         record={editing.studentId.regno}
         onBack={() => (openedDirectly ? navigate('/student-update', { replace: true }) : navigate(-1))}
-        onSaved={(record) => handleSaved(editing._id, record)}
+        onSaved={(change) => handleSaved(editing._id, change)}
       />
     )
   }

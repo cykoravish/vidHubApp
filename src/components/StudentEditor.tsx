@@ -32,11 +32,11 @@ interface Props {
   student: ClassStudent
   record: StudentRecord
   onBack: () => void
-  onSaved: (record: StudentRecord) => void
+  onSaved: (change: { record?: StudentRecord; rollNo?: number | null }) => void
 }
 
 export function StudentEditor({ student, record, onBack, onSaved }: Props) {
-  const original = toStudentForm(record)
+  const original = toStudentForm(record, student.rollNo)
   const [form, setForm] = useState(original)
   const [errors, setErrors] = useState<StudentErrors>({})
   const [photo, setPhoto] = useState<{ file: File; preview: string } | null>(null)
@@ -59,7 +59,9 @@ export function StudentEditor({ student, record, onBack, onSaved }: Props) {
       ? value.replace(/\D/g, '').slice(0, 10)
       : field === 'age'
         ? value.replace(/\D/g, '').slice(0, 2)
-        : value
+        : field === 'rollNo'
+          ? value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 4)
+          : value
     setForm((prev) => ({
       ...prev,
       [field]: next,
@@ -91,16 +93,35 @@ export function StudentEditor({ student, record, onBack, onSaved }: Props) {
       document.getElementById(`st-${first}`)?.focus()
       return
     }
+    const details = changed.filter((f) => f !== 'rollNo')
     const body = new FormData()
-    changed.forEach((f) => body.append(f, form[f].trim()))
+    details.forEach((f) => body.append(f, form[f].trim()))
     if (photo) body.append('Image', photo.file)
     setSaving(true)
     setMessage(null)
     try {
-      const res = await studentService.update(record._id, body)
-      onSaved(res.data)
-      setForm(toStudentForm(res.data))
-      setPhoto(null)
+      // First, because it is the one that can be refused (number already taken): then nothing is saved.
+      if (changed.includes('rollNo')) {
+        const rollNo = Number(form.rollNo) || null
+        try {
+          await studentService.updateRoll(student._id, rollNo)
+        } catch (err) {
+          if (err instanceof ApiError && err.status === 409) {
+            const taken = `Roll number ${rollNo} is already given to another student.`
+            setErrors({ rollNo: taken })
+            setMessage(taken)
+            return
+          }
+          throw err
+        }
+        onSaved({ rollNo })
+      }
+      if (details.length > 0 || photo) {
+        const res = await studentService.update(record._id, body)
+        onSaved({ record: res.data })
+        setForm(toStudentForm(res.data, Number(form.rollNo)))
+        setPhoto(null)
+      }
       setJustSaved(true)
     } catch (err) {
       setMessage(err instanceof ApiError ? err.message : 'Could not save the changes.')
@@ -193,6 +214,7 @@ export function StudentEditor({ student, record, onBack, onSaved }: Props) {
 
         <Group title="Student">
           {field('sname', 'Student name', <input {...control('sname')} autoComplete="off" />, true)}
+          {field('rollNo', 'Roll number', <input {...control('rollNo')} inputMode="numeric" autoComplete="off" />)}
           <div className="grid grid-cols-2 gap-3">
             {field(
               'gender',

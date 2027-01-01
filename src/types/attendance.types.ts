@@ -20,7 +20,7 @@ export interface StudentRecord {
 
 export interface ClassStudent {
   _id: string // StudentEnrollment id (this is what attendance records use)
-  rollNo?: number
+  rollNo?: number | null // 0 or null = none yet
   status?: string
   studentId?: {
     admno?: string

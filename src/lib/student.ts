@@ -1,8 +1,9 @@
 import { env } from '../config/env'
-import type { StudentRecord } from '../types/attendance.types'
+import type { ClassStudent, StudentRecord } from '../types/attendance.types'
 
+/** All are on the student's record, except rollNo, which belongs to the class (enrollment) and is saved separately. */
 const FIELDS = [
-  'sname', 'gender', 'category', 'dob', 'age', 'fname', 'mname', 'mob1', 'mob2', 'whatAppno', 'email',
+  'sname', 'rollNo', 'gender', 'category', 'dob', 'age', 'fname', 'mname', 'mob1', 'mob2', 'whatAppno', 'email',
 ] as const
 export type StudentField = (typeof FIELDS)[number]
 export type StudentForm = Record<StudentField, string>
@@ -27,8 +28,9 @@ function dobValue(raw = ''): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
-export function toStudentForm(record: StudentRecord): StudentForm {
-  const form = Object.fromEntries(FIELDS.map((f) => [f, String(record[f] ?? '')])) as StudentForm
+export function toStudentForm(record: StudentRecord, rollNo: ClassStudent['rollNo']): StudentForm {
+  const values = { ...record, rollNo: rollNo || undefined }
+  const form = Object.fromEntries(FIELDS.map((f) => [f, String(values[f] ?? '')])) as StudentForm
   return { ...form, dob: dobValue(record.dob) }
 }
 
