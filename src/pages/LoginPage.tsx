@@ -80,7 +80,7 @@ export default function LoginPage() {
               <span className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full border-2 border-white bg-accent" />
             </div>
             <div>
-              <p className="text-xl font-extrabold leading-none tracking-tight">VidyaHub</p>
+              <p className="text-xl font-extrabold leading-none tracking-tight">VidhyaHub</p>
               <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-brand-200">
                 School Portal
               </p>
@@ -113,7 +113,7 @@ export default function LoginPage() {
               <GraduationCap className="h-5 w-5 text-white" />
             </div>
             <div>
-              <p className="text-lg font-extrabold leading-none tracking-tight">VidyaHub</p>
+              <p className="text-lg font-extrabold leading-none tracking-tight">VidhyaHub</p>
               <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-ink-soft">School Portal</p>
             </div>
           </div>
@@ -241,7 +241,7 @@ export default function LoginPage() {
 
           <div className="flex items-center justify-center gap-1.5 text-xs text-slate-400 lg:mt-6">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Secure sign in · © {new Date().getFullYear()} VidyaHub
+            Secure sign in · © {new Date().getFullYear()} VidhyaHub
           </div>
         </main>
       </div>
