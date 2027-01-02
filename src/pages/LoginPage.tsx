@@ -15,6 +15,7 @@ import {
   UserRound,
   Users,
 } from 'lucide-react'
+import { InstallApp } from '../components/InstallApp'
 import { useAuth } from '../context/AuthContext'
 import { teacherService } from '../services/teacher.service'
 import { ApiError } from '../lib/api'
@@ -235,6 +236,8 @@ export default function LoginPage() {
                 <p className="mt-4 text-center text-[13px] text-ink-soft">
                   Trouble signing in? Contact your school administrator.
                 </p>
+
+                <InstallApp className="mt-5" />
               </form>
             )}
           </div>

@@ -1,4 +1,5 @@
 import { LogOut, Mail, Phone, School } from 'lucide-react'
+import { InstallApp } from '../components/InstallApp'
 import { useAuth } from '../context/AuthContext'
 import { classSections, initials, schoolName } from '../lib/teacher'
 
@@ -42,6 +43,8 @@ export default function ProfilePage() {
             <p className="mt-1 text-sm font-semibold">{sections.map((s) => s.label).join(', ')}</p>
           </div>
         )}
+
+        <InstallApp />
 
         <button
           onClick={logout}
